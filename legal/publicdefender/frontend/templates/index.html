@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Public Defender AI</title>
+    <meta
+      name="description"
+      content="An AI-powered legal guidance workspace for Indian users who need clarity, documents, rights awareness, and next steps."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <span class="brand-mark">PD</span>
+        <span class="brand-copy">
+          <strong>Public Defender AI</strong>
+          <small data-i18n="brand.tag">Indian legal guidance, not legal advice</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" data-nav data-i18n="nav.home">Home</a>
+        <a href="#analyze" data-nav data-i18n="nav.analyze">Analyze</a>
+        <a href="#documents" data-nav data-i18n="nav.documents">Documents</a>
+        <a href="#rights" data-nav data-i18n="nav.rights">Rights</a>
+        <a href="#chat" data-nav data-i18n="nav.chat">Chat</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <label class="language-switcher">
+          <span data-i18n="nav.language">Language</span>
+          <select id="languageSelect">
+            <option value="english">English</option>
+            <option value="hindi">Hindi</option>
+            <option value="kannada">Kannada</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section id="home" class="hero view-section active">
+        <div class="home-stage">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="hero.eyebrow">Public-first legal clarity</p>
+            <h1 data-i18n="hero.title">
+              Defend rights. Understand the process. Move with confidence.
+            </h1>
+            <p class="hero-text" data-i18n="hero.subtitle">
+              Built for people who need calm, structured legal guidance in India without
+              getting lost in jargon. Analyze a problem, draft documents, explore rights,
+              and rehearse difficult conversations.
+            </p>
+
+            <div class="hero-actions">
+              <button class="primary-btn" data-scroll="#analyze" data-i18n="hero.primary">
+                Start Analysis
+              </button>
+              <button class="ghost-btn" data-scroll="#documents" data-i18n="hero.secondary">
+                Generate a Draft
+              </button>
+            </div>
+
+            <div class="hero-pills">
+              <span data-i18n="hero.pill1">IPC + CrPC + Constitution knowledge base</span>
+              <span data-i18n="hero.pill2">Case strength and risk insights</span>
+              <span data-i18n="hero.pill3">Conversation simulator</span>
+            </div>
+          </div>
+
+          <aside class="hero-panel panel glass-panel">
+            <p class="panel-kicker" data-i18n="hero.panelTitle">Live legal corpus</p>
+            <div class="stat-grid">
+              <article class="stat-card">
+                <strong id="ipcCount">575</strong>
+                <span>IPC</span>
+              </article>
+              <article class="stat-card">
+                <strong id="crpcCount">525</strong>
+                <span>CrPC</span>
+              </article>
+              <article class="stat-card">
+                <strong id="constitutionCount">465</strong>
+                <span>Constitution</span>
+              </article>
+            </div>
+
+            <div class="status-stack">
+              <div class="status-pill" id="aiStatusBadge">Local mode</div>
+              <p id="appModeNote" data-i18n="hero.statusNote">
+                Works with structured local guidance even before you add an Anthropic API key.
+              </p>
+            </div>
+
+            <div class="mini-timeline">
+              <div>
+                <span>01</span>
+                <p data-i18n="hero.step1">Describe the issue simply.</p>
+              </div>
+              <div>
+                <span>02</span>
+                <p data-i18n="hero.step2">Get a roadmap, risks, and evidence checklist.</p>
+              </div>
+              <div>
+                <span>03</span>
+                <p data-i18n="hero.step3">Draft documents and rehearse the next conversation.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="feature-belt">
+          <article class="feature-card">
+            <p class="feature-kicker">Step 1</p>
+            <h3 data-i18n="belt.oneTitle">Structured intake</h3>
+            <p data-i18n="belt.oneBody">
+              Capture the issue, location, urgency, and documents in a calm guided flow.
+            </p>
+          </article>
+          <article class="feature-card">
+            <p class="feature-kicker">Step 2</p>
+            <h3 data-i18n="belt.twoTitle">Plain-language legal view</h3>
+            <p data-i18n="belt.twoBody">
+              Convert dense legal context into understandable rights, risks, and next steps.
+            </p>
+          </article>
+          <article class="feature-card">
+            <p class="feature-kicker">Step 3</p>
+            <h3 data-i18n="belt.threeTitle">Action and documents</h3>
+            <p data-i18n="belt.threeBody">
+              Draft notices, complaints, FIR requests, and roleplay your next official conversation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="analyze" class="workspace view-section">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Analyze</p>
+            <h2 data-i18n="analyze.title">Turn a confusing legal problem into a usable plan</h2>
+          </div>
+          <p class="section-copy" data-i18n="analyze.copy">
+            Share the facts in plain English. The app maps the issue to likely categories,
+            rights, documents, process steps, and practical scripts.
+          </p>
+        </div>
+
+        <div class="two-column">
+          <form id="analysisForm" class="panel form-panel">
+            <label>
+              <span data-i18n="analyze.issueLabel">What is your issue?</span>
+              <textarea
+                id="issueInput"
+                name="issue"
+                rows="6"
+                placeholder="Example: My landlord is threatening to throw me out without returning my deposit."
+              ></textarea>
+            </label>
+
+            <div class="form-grid">
+              <label>
+                <span data-i18n="analyze.locationLabel">Location</span>
+                <input id="locationInput" name="location" type="text" placeholder="City, State" />
+              </label>
+              <label>
+                <span data-i18n="analyze.urgencyLabel">Urgency</span>
+                <select id="urgencyInput" name="urgency">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span data-i18n="analyze.documentsLabel">Documents available</span>
+              <input
+                id="documentsInput"
+                name="documents"
+                type="text"
+                placeholder="Comma separated: lease, screenshots, salary slips"
+              />
+            </label>
+
+            <label>
+              <span data-i18n="analyze.detailsLabel">Extra details</span>
+              <textarea
+                id="detailsInput"
+                name="extra_details"
+                rows="4"
+                placeholder="Add dates, names, notices, injuries, witnesses, or anything already filed."
+              ></textarea>
+            </label>
+
+            <button type="submit" class="primary-btn wide-btn" data-i18n="analyze.submit">
+              Analyze My Situation
+            </button>
+          </form>
+
+          <div id="analysisResults" class="panel result-panel empty-panel">
+            <p class="empty-title" data-i18n="empty.analysisTitle">Your analysis will appear here</p>
+            <p data-i18n="empty.analysisBody">
+              Expect a clear summary, legal understanding, action plan, evidence checklist,
+              timeline, costs, and smart suggestions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="documents" class="workspace view-section">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Documents</p>
+            <h2 data-i18n="docs.title">Generate ready-to-edit legal drafts</h2>
+          </div>
+          <p class="section-copy" data-i18n="docs.copy">
+            Create FIR requests, complaints, legal notices, affidavits, RTI requests, and issue-specific drafts.
+          </p>
+        </div>
+
+        <div class="two-column">
+          <form id="documentForm" class="panel form-panel">
+            <div class="form-grid">
+              <label>
+                <span data-i18n="docs.typeLabel">Document type</span>
+                <select id="documentType" name="document_type">
+                  <option value="complaint_letter">Complaint Letter</option>
+                  <option value="fir_draft">FIR Draft</option>
+                  <option value="legal_notice">Legal Notice</option>
+                  <option value="affidavit">Affidavit</option>
+                  <option value="rti_application">RTI Application</option>
+                  <option value="rental_complaint">Rental Complaint</option>
+                  <option value="employment_complaint">Employment Complaint</option>
+                </select>
+              </label>
+              <label>
+                <span data-i18n="docs.nameLabel">Your name</span>
+                <input id="userNameInput" name="user_name" type="text" placeholder="Your name" />
+              </label>
+            </div>
+
+            <div class="form-grid">
+              <label>
+                <span data-i18n="docs.otherPartyLabel">Other party / authority</span>
+                <input id="respondentInput" name="respondent_name" type="text" placeholder="Employer, landlord, SHO, authority" />
+              </label>
+              <label>
+                <span data-i18n="docs.locationLabel">Location</span>
+                <input id="documentLocationInput" name="location" type="text" placeholder="City, State" />
+              </label>
+            </div>
+
+            <label>
+              <span data-i18n="docs.issueLabel">Issue headline</span>
+              <input id="documentIssueInput" name="issue" type="text" placeholder="Short headline for the issue" />
+            </label>
+
+            <label>
+              <span data-i18n="docs.factsLabel">Facts</span>
+              <textarea id="documentFactsInput" name="facts" rows="6" placeholder="Write the facts as clearly as possible."></textarea>
+            </label>
+
+            <label>
+              <span data-i18n="docs.reliefLabel">Relief sought</span>
+              <textarea id="documentReliefInput" name="relief_sought" rows="3" placeholder="What action, refund, protection, or response do you want?"></textarea>
+            </label>
+
+            <label>
+              <span data-i18n="docs.docsLabel">Supporting documents</span>
+              <input id="documentDocsInput" name="documents" type="text" placeholder="Comma separated list" />
+            </label>
+
+            <button type="submit" class="primary-btn wide-btn" data-i18n="docs.submit">
+              Generate Draft
+            </button>
+          </form>
+
+          <div id="documentResults" class="panel result-panel empty-panel">
+            <p class="empty-title" data-i18n="empty.docsTitle">Document preview will appear here</p>
+            <p data-i18n="empty.docsBody">
+              The draft is editable and paired with recommended next steps so you know how to use it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="rights" class="workspace view-section">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Rights</p>
+            <h2 data-i18n="rights.title">Explore legal rights and search the law corpus</h2>
+          </div>
+          <p class="section-copy" data-i18n="rights.copy">
+            Browse high-signal rights categories or search the IPC, CrPC, and Constitution datasets directly.
+          </p>
+        </div>
+
+        <div class="panel rights-toolbar">
+          <div class="chip-row">
+            <button class="chip active" type="button" data-rights="arrest">Arrest</button>
+            <button class="chip" type="button" data-rights="women">Women</button>
+            <button class="chip" type="button" data-rights="family">Family</button>
+            <button class="chip" type="button" data-rights="employment">Employment</button>
+            <button class="chip" type="button" data-rights="tenant">Tenant</button>
+            <button class="chip" type="button" data-rights="consumer">Consumer</button>
+            <button class="chip" type="button" data-rights="cyber">Cyber</button>
+            <button class="chip" type="button" data-rights="constitutional">Constitutional</button>
+          </div>
+
+          <form id="searchForm" class="search-form">
+            <input id="lawSearchInput" type="text" placeholder="Search IPC, CrPC, Constitution" />
+            <select id="lawSourceSelect">
+              <option value="">All sources</option>
+              <option value="ipc">IPC</option>
+              <option value="crpc">CrPC</option>
+              <option value="constitution">Constitution</option>
+            </select>
+            <button type="submit" class="ghost-btn" data-i18n="rights.searchBtn">Search Law</button>
+          </form>
+        </div>
+
+        <div class="two-column rights-columns">
+          <div id="rightsResults" class="panel result-panel"></div>
+          <div id="searchResults" class="panel result-panel">
+            <p class="empty-title" data-i18n="empty.searchTitle">Law search results will appear here</p>
+            <p data-i18n="empty.searchBody">
+              Try searches like arrest, equality, police complaint, cheating, custody, salary, or eviction.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="chat" class="workspace view-section">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Chat + Simulation</p>
+            <h2 data-i18n="chat.title">Ask questions and rehearse difficult conversations</h2>
+          </div>
+          <p class="section-copy" data-i18n="chat.copy">
+            Use chat for quick clarity, then switch to conversation mode to practice talking to police, an employer, a landlord, or another office.
+          </p>
+        </div>
+
+        <div class="two-column">
+          <div class="panel chat-panel">
+            <div id="chatMessages" class="chat-messages">
+              <article class="message assistant-message">
+                <span class="message-role">Public Defender AI</span>
+                <p data-i18n="chat.welcome">
+                  Tell me what happened, where it happened, and how urgent it feels. I will turn that into a simple legal understanding and next steps.
+                </p>
+              </article>
+            </div>
+
+            <form id="chatForm" class="chat-form">
+              <textarea id="chatMessageInput" rows="4" placeholder="Ask a legal guidance question in simple language."></textarea>
+              <div class="form-grid">
+                <input id="chatLocationInput" type="text" placeholder="Location" />
+                <select id="chatUrgencyInput">
+                  <option value="low">Low urgency</option>
+                  <option value="medium" selected>Medium urgency</option>
+                  <option value="high">High urgency</option>
+                </select>
+              </div>
+              <input id="chatDocumentsInput" type="text" placeholder="Documents or proof, comma separated" />
+              <button type="submit" class="primary-btn wide-btn" data-i18n="chat.send">
+                Ask Public Defender AI
+              </button>
+            </form>
+          </div>
+
+          <div class="panel simulator-panel">
+            <form id="conversationForm" class="form-panel form-inline-stack">
+              <div class="form-grid">
+                <label>
+                  <span data-i18n="sim.counterpartLabel">Who are you speaking to?</span>
+                  <select id="counterpartInput">
+                    <option value="police">Police</option>
+                    <option value="landlord">Landlord</option>
+                    <option value="employer">Employer</option>
+                    <option value="court">Court</option>
+                    <option value="official">Government office</option>
+                  </select>
+                </label>
+                <label>
+                  <span data-i18n="sim.goalLabel">Goal</span>
+                  <input id="goalInput" type="text" placeholder="Example: get acknowledgment for my complaint" />
+                </label>
+              </div>
+
+              <label>
+                <span data-i18n="sim.issueLabel">Situation to practice</span>
+                <textarea id="conversationIssueInput" rows="5" placeholder="Describe the situation you want to practice."></textarea>
+              </label>
+
+              <div class="form-grid">
+                <label>
+                  <span data-i18n="sim.locationLabel">Location</span>
+                  <input id="conversationLocationInput" type="text" placeholder="City, State" />
+                </label>
+                <label>
+                  <span data-i18n="sim.urgencyLabel">Urgency</span>
+                  <select id="conversationUrgencyInput">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </label>
+              </div>
+
+              <input id="conversationDocumentsInput" type="text" placeholder="Documents or proof, comma separated" />
+              <button type="submit" class="ghost-btn wide-btn" data-i18n="sim.submit">
+                Generate Conversation Script
+              </button>
+            </form>
+
+            <div id="conversationResults" class="conversation-results">
+              <p class="empty-title" data-i18n="empty.simTitle">Conversation practice will appear here</p>
+              <p data-i18n="empty.simBody">
+                Use this when you need calm words for police, court counters, employers, or landlords.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>
+          <strong>Safety note:</strong>
+          <span data-i18n="footer.note">
+            This website provides structured legal guidance, not legal advice. For arrests, violence,
+            child safety, medical emergencies, or immediate deadlines, contact a local lawyer, legal
+            aid service, or emergency authority as soon as possible.
+          </span>
+        </p>
+      </footer>
+    </main>
+
+    <script src="/static/js/app.js" defer></script>
+  </body>
+</html>
